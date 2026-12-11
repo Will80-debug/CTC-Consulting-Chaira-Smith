@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funding Readiness Quick Check · LLI Consulting Group LLC</title>
+<meta name="description" content="A free five-minute check of your organization's readiness to pursue grant funding, with an instant personalized report.">
+<meta property="og:title" content="Funding Readiness Quick Check · LLI Consulting Group LLC">
+<meta property="og:description" content="A free five-minute check of your organization's readiness to pursue grant funding, with an instant personalized report.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E4A4F">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- ============================================================
+  SETUP: four settings at the top of the <script> near the end of this file.
+    FORM_ENDPOINT     Form-service URL (e.g. Formspree) that emails you every submission.
+    LLI_EMAIL         Where results go if no endpoint is set; also shown to visitors.
+    BOOKING_URL       Your scheduling link for the full assessment (Calendly, GoDaddy, etc.).
+    ASSESSMENT_PRICE  Price shown on the booking offer, e.g. "$2,250". Leave "" to hide it.
+============================================================ -->
+<style>
+/* VOICE: premium advisory, warm and assured; a private consultation, not a quiz
+   IDEA: a consultant's intake conversation that ends in a bound readiness report
+   PICTURE: one large question at a time; at the end, a score dial and six-area profile
+   COLOUR and TYPE: LLI brand: deep teal, intense orange, cream; Bodoni Moda (logo) + Manrope
+   LAYOUT: full-height stage, slim progress rail, centered question column, report as a printed document */
+:root{--teal:#0E4A4F;--teal2:#0A3A3E;--teal3:#135E63;--orange:#F26A1B;--cream:#FBF4E6;--sand:#E9DFCB;--ink:#17302F;--soft:#55605E;--line:#DCCFB6;--paper:#FFFDF8;--err:#B3261E}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font:17px/1.6 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.lock{display:flex;align-items:center;color:inherit;text-decoration:none}
+.logo{display:block;height:64px;width:auto}
+.intro .lg-teal,.stage:not(.intro) .lg-cream{display:none}
+/* stage */
+.stage{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px max(5vw,18px)}
+.rail{height:3px;background:var(--sand)}
+.rail i{display:block;height:100%;width:0;background:var(--orange);transition:width .5s ease}
+.meta{font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(24px,5vw,64px) max(5vw,18px)}
+.col{width:100%;max-width:720px}
+.scr{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* intro */
+.intro{background:var(--teal);color:var(--cream)}
+.intro .meta{color:#BFD8D5}
+.hero h1{font-size:clamp(40px,7vw,68px);margin:8px 0 20px}
+.hero h1 em{font-style:italic;color:#FFC9A6}
+.hero .lede{font-size:clamp(18px,2.4vw,21px);max-width:56ch;color:#E3EEEC}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:30px 0;padding:18px 0;border-top:1px solid #2F6A6E;border-bottom:1px solid #2F6A6E}
+.facts div{display:flex;flex-direction:column}
+.facts b{font:500 30px/1.1 "Bodoni Moda",serif;color:#fff}
+.facts span{font-size:14px;color:#BFD8D5}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:12px 28px;border-radius:999px;border:0;background:var(--orange);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 10px 24px -12px rgba(242,106,27,.7);transition:transform .15s}
+.cta:hover{transform:translateY(-1px)}
+.cta small{font-weight:500;opacity:.85;font-size:13px}
+.trust{margin-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;max-width:60ch}
+.trust .rule{width:36px;height:2px;background:var(--orange);margin-top:12px}
+.trust p{font-size:15px;color:#D2E3E0}
+.trust p b{color:#fff;font-weight:600}
+.conf{font-size:13px;color:#9FC0BC;margin-top:18px}
+/* question */
+.sec{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--teal3)}
+.sec i{width:22px;height:2px;background:var(--orange)}
+.q h2{font-size:clamp(28px,4.4vw,42px);margin:14px 0 10px}
+.q .help{color:var(--soft);font-size:16px;max-width:60ch}
+.gate{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:5px 12px;border-radius:999px;background:#FDE6D6;color:#8A3A0A;font-size:13px;font-weight:700}
+.opts{display:grid;gap:10px;margin-top:26px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:center;text-align:left;width:100%;min-height:60px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--teal3);transform:translateX(2px)}
+.opt kbd{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font:700 13px Manrope,sans-serif;color:var(--soft);background:#fff}
+.opt b{font-weight:700;display:block}
+.opt span{font-size:14px;color:var(--soft)}
+.opt[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt[aria-pressed=true] span{color:#CFE3E0}
+.opt[aria-pressed=true] kbd{background:var(--orange);border-color:var(--orange);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px}
+.ghost{min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.hint{font-size:13px;color:var(--soft)}
+/* contact */
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.fields label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.fields .full{grid-column:1/-1}
+.fields input{min-height:52px;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.fields input:focus{border-color:var(--teal3)}
+.req{color:var(--orange)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:15px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--teal)}
+.err{color:var(--err);font-weight:600;font-size:15px;min-height:24px;margin-top:12px}
+/* report */
+.report{background:var(--sand);padding:clamp(20px,4vw,56px) max(4vw,14px) 64px}
+.doc{max-width:900px;margin:0 auto;background:var(--paper);border-radius:6px;box-shadow:0 30px 60px -40px rgba(10,58,62,.45);overflow:hidden}
+.dhead{background:var(--teal);color:var(--cream);padding:clamp(22px,4vw,40px);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.dhead .for{text-align:right;font-size:14px;color:#CFE3E0}
+.dhead .for b{display:block;font:500 22px/1.2 "Bodoni Moda",serif;color:#fff}
+.dbody{padding:clamp(22px,4vw,44px);display:grid;gap:34px}
+.summary{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center}
+.dial{position:relative;width:220px;height:220px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial .n b{font:500 64px/1 "Bodoni Moda",serif;color:var(--teal)}
+.dial .n span{font-size:13px;color:var(--soft);font-weight:600}
+.arc{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)}
+.band{font:500 clamp(28px,4vw,38px)/1.1 "Bodoni Moda",serif;color:var(--teal)}
+.lead{margin-top:10px;font-size:17px}
+.capn{margin-top:14px;padding:12px 14px;border-left:3px solid var(--orange);background:#FDF0E6;font-size:15px}
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.dh h3{font-size:26px;color:var(--teal)}
+.dh span{font-size:13px;color:var(--soft);font-weight:600}
+.areas{display:grid;gap:14px;margin-top:16px}
+.area .l{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.area .l span:last-child{white-space:nowrap;color:var(--soft)}
+.track{height:10px;border-radius:6px;background:#EFE6D3;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;border-radius:6px;background:var(--teal3);width:0;transition:width 1s ease}
+.track i.lo{background:var(--orange)}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:500 20px "Bodoni Moda",serif}
+.steps b{display:block}
+.steps .why{font-size:14px;color:var(--soft);margin-top:4px}
+.context{display:grid;gap:10px;margin-top:16px}
+.context p{padding-left:16px;border-left:2px solid var(--sand)}
+.offer{background:var(--teal);color:var(--cream);border-radius:14px;padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.offer h3{font-size:clamp(24px,3vw,30px);color:#fff}
+.offer p{color:#D2E3E0;margin-top:8px;font-size:16px}
+.offer .price{font:500 26px "Bodoni Moda",serif;color:#FFC9A6;margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts .ghost{background:var(--paper)}
+.sent{font-size:15px;font-weight:600;color:var(--teal3);min-height:22px}
+.key table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.key td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.key td:first-child{font-weight:700;white-space:nowrap;padding-right:16px;width:1%}
+.fine{font-size:13px;color:var(--soft)}
+.dfoot{background:var(--teal2);color:#BFD8D5;padding:16px clamp(22px,4vw,44px);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:680px){.logo{height:50px}.summary{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.capn{text-align:left}.offer{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:minmax(0,1fr)}.dhead .for{text-align:left}.hint{display:none}}
+@media(max-width:480px){.meta{white-space:normal;text-align:right;font-size:12px;line-height:1.3;max-width:42%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff}#stage{display:none!important}.report{background:#fff;padding:0}
+  .doc{box-shadow:none;border-radius:0;max-width:none}.noprint{display:none!important}
+  .dhead,.offer,.steps li::before,.dfoot,.track i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .steps li,.area,.key tr{break-inside:avoid}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+
+<div id="stage" class="stage intro">
+  <header class="top">
+    <a class="lock" href="index.html" aria-label="LLI Consulting Group LLC home"><img class="logo lg-cream" src="lli-logo-light.png" alt="LLI Consulting Group LLC"><img class="logo lg-teal" src="lli-logo.png" alt="LLI Consulting Group LLC"></a>
+    <span class="meta" id="meta">Funding Readiness Quick Check</span>
+  </header>
+  <div class="rail" id="rail" hidden><i id="railfill"></i></div>
+  <main class="main"><div class="col" id="screen" aria-live="polite"></div></main>
+</div>
+
+<section class="report" id="report" hidden tabindex="-1" aria-label="Your readiness report"></section>
+
+<script>
+{
+const FORM_ENDPOINT    = "";                             // e.g. "https://formspree.io/f/xxxxxxx"
+const LLI_EMAIL        = "info@lliconsultinggroup.com";
+const BOOKING_URL      = "";                             // e.g. "https://calendly.com/your-link"
+const ASSESSMENT_PRICE = "$2,250";                             // e.g. "$2,250"
+
+const AREAS={gov:"Governance",fin:"Financial management",res:"Budget & resilience",prog:"Programs & evidence",comp:"Compliance & documents",grant:"Grant management & capacity"};
+const CONTEXT=[
+ {id:"funding",sec:"Your goals",q:"What kind of funding are you planning to pursue?",help:"This shapes the advice in your report.",o:[["foundation","Foundation grants","Private and community foundations"],["government","Government grants","Federal, state or local"],["corporate","Corporate giving","Company foundations and sponsorships"],["mix","A mix of sources",""],["unsure","Not sure yet",""]]},
+ {id:"timeline",sec:"Your goals",q:"When do you hope to submit your next application?",help:"",o:[["3","Within 3 months",""],["6","In 3 to 6 months",""],["12","In 6 to 12 months",""],["explore","Just exploring for now",""]]},
+ {id:"budget",sec:"Your organization",q:"What is your annual operating budget?",help:"An estimate is fine.",o:[["s","Under $250,000",""],["m","$250,000 to $1 million",""],["l","$1 million to $5 million",""],["xl","Over $5 million",""]]}
+];
+const Q=[
+ {id:"q1",a:"gov",q:"Does your board meet regularly, keep minutes and review financial statements at least quarterly?",rec:"Put financial statements on every quarterly board agenda and keep approved minutes on file.",why:"Funders read board minutes and financial oversight as a sign of sound stewardship."},
+ {id:"q2",a:"gov",gate:1,q:"Has your board adopted a conflict of interest policy, with signed annual disclosures?",rec:"Adopt a conflict of interest policy and collect a signed disclosure from every board member each year.",why:"Most applications and the IRS Form 990 ask about this policy directly."},
+ {id:"q3",a:"fin",gate:1,q:"Are bank accounts reconciled monthly and reviewed by someone other than the preparer?",rec:"Reconcile accounts monthly and have a second person, such as the board treasurer, review and initial each one.",why:"Separating duties is the most basic financial control funders look for."},
+ {id:"q4",a:"fin",q:"Do you have an annual audit, review or compilation, and can you track restricted grant funds separately?",rec:"Arrange an outside financial review that fits your size, and set up your books to track each restricted grant.",why:"Larger grants often require audited or reviewed financials and grant-level reporting."},
+ {id:"q5",a:"res",q:"Does your board approve an annual budget, and do you compare actuals to budget at least quarterly?",rec:"Have the board approve each year's budget and review a budget-to-actual report every quarter.",why:"A monitored budget shows you can manage new money responsibly."},
+ {id:"q6",a:"res",q:"Do you have operating reserves or a contingency plan, with no single funder providing more than half your income?",rec:"Adopt a reserve policy and write a plan for what you would do if your largest funder stopped giving.",why:"With funding less predictable, funders want to see that grantees can absorb a loss."},
+ {id:"q7",a:"prog",q:"Do your programs have measurable outcomes with targets, and do you collect data on them consistently?",rec:"Define two or three measurable outcomes per program, with targets, and a simple routine for collecting data.",why:"Clear outcomes are the core of a competitive proposal and of every grant report."},
+ {id:"q8",a:"prog",q:"Do you collect feedback from the people you serve and use it to improve your programs?",rec:"Gather participant feedback at least once a year and record one change you made because of it.",why:"Funders increasingly ask how community voice shapes your work."},
+ {id:"q9",a:"comp",gate:1,q:"Are your IRS determination letter, Form 990 filings and state charity registration all current?",rec:"Confirm your 501(c)(3) letter is on hand, file any overdue Form 990 and renew your state charity registration.",why:"These are eligibility checks; an application can be declined on them alone."},
+ {id:"sam",a:"comp",gate:1,cond:s=>s.funding==="government"||s.funding==="mix",q:"Is your organization registered in SAM.gov with an active Unique Entity ID (UEI)?",rec:"Register or renew in SAM.gov to get an active UEI, and allow several weeks before any federal deadline.",why:"Federal grants cannot be awarded without an active SAM.gov registration."},
+ {id:"q10",a:"comp",q:"Are the attachments funders usually request (board list, budget, financials, key policies) ready to send?",rec:"Build one shared folder with the documents funders usually request, and update it each quarter.",why:"A ready document library cuts application time and avoids missed deadlines."},
+ {id:"q11",a:"grant",q:"Do you use a grants calendar, with one named person responsible for grant reporting and compliance?",rec:"Start a grants calendar of every deadline and report, and assign one person to own grant compliance.",why:"Missed reports are one of the most common reasons funders do not renew."},
+ {id:"q12",a:"grant",q:"Do you have staff time to deliver new grants, and do your website and public profile describe your results?",rec:"Check staff capacity before each application, and update your website and Candid profile with recent results.",why:"Funders look you up before they read your proposal."}
+];
+const R=[["3","Yes, fully","Written down, followed, and we could show proof"],["2","Mostly","In place with some gaps"],["1","Started","Informal, occasional or in progress"],["0","Not yet","Not in place"],["ns","Not sure","We would need to check"]];
+const KEY="lli-qc-premium-v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let S={i:0,a:{},c:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&v.a)S=v}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+function steps(){
+  const L=[{t:"intro"}];
+  CONTEXT.forEach(c=>L.push({t:"ctx",d:c}));
+  Q.forEach(q=>{if(!q.cond||q.cond(S.a))L.push({t:"q",d:q})});
+  L.push({t:"contact"});
+  return L;
+}
+
+function render(focus){
+  const L=steps();if(S.i>=L.length)S.i=L.length-1;
+  const st=L[S.i],stage=$("stage"),scr=$("screen");
+  stage.classList.toggle("intro",st.t==="intro");
+    $("rail").hidden=st.t==="intro";
+  const total=L.length-1;$("railfill").style.width=(S.i/total*100)+"%";
+  $("meta").textContent=st.t==="intro"?"Funding Readiness Quick Check":st.t==="contact"?"Last step":`Step ${S.i} of ${total-1}`;
+  if(st.t==="intro"){
+    const started=Object.keys(S.a).length>0;
+    scr.innerHTML=`<div class="scr hero">
+      <h1>How ready is your organization <em>for funding?</em></h1>
+      <p class="lede">A short, private check of the systems funders look for before they invest. Finish with a personalized readiness report and your three most important next steps.</p>
+      <div class="facts"><div><b>5 min</b><span>to complete</span></div><div><b>6 areas</b><span>funders review</span></div><div><b>Free</b><span>instant report</span></div></div>
+      <button class="cta" id="go">${started?"Continue where you left off":"Begin the Quick Check"} <span aria-hidden="true">→</span></button>
+      ${started?'<button class="ghost" id="restart" style="margin-left:10px;color:#FBF4E6;border-color:#2F6A6E">Start over</button>':""}
+      <div class="trust"><span class="rule"></span><p>Designed by <b>Chiara Smith, MHR</b>, Founder and Principal Consultant of LLI Consulting Group LLC. Before founding LLI, she spent nearly eight years in philanthropy, including co-designing and helping implement an $8.1M racial health equity investment strategy.</p></div>
+      <p class="conf">Your answers are used only by LLI Consulting Group LLC to prepare your report and follow up with you. We never sell your information.</p>
+    </div>`;
+    $("go").onclick=()=>go(1);
+    if(started)$("restart").onclick=()=>{S={i:1,a:{},c:{}};save();render(true)};
+  } else if(st.t==="contact"){
+    const c=S.c;
+    scr.innerHTML=`<div class="scr q">
+      <span class="sec"><i></i>Your report</span>
+      <h2>Where should we send your readiness report?</h2>
+      <p class="help">Your report appears on the next screen, and a copy goes to LLI Consulting Group so we can follow up if you'd like support.</p>
+      <form id="cf" novalidate>
+      <div class="fields">
+        <label>Your name <span class="req">*</span><input name="name" autocomplete="name" value="${esc(c.name||"")}"></label>
+        <label>Title<input name="title" autocomplete="organization-title" value="${esc(c.title||"")}"></label>
+        <label class="full">Email <span class="req">*</span><input name="email" type="email" autocomplete="email" value="${esc(c.email||"")}"></label>
+        <label>Organization <span class="req">*</span><input name="org" autocomplete="organization" value="${esc(c.org||"")}"></label>
+        <label>City and state <span class="req">*</span><input name="location" value="${esc(c.location||"")}"></label>
+      </div>
+      <label class="consent"><input type="checkbox" name="consent" ${c.consent?"checked":""}><span>I agree that LLI Consulting Group LLC may receive my answers and contact me about my results. <span class="req">*</span></span></label>
+      <p class="err" id="err" role="alert"></p>
+      <div class="nav"><button type="button" class="ghost" id="back">← Back</button><button class="cta" type="submit">See my report <span aria-hidden="true">→</span></button></div>
+      </form></div>`;
+    $("back").onclick=()=>go(-1);
+    const f=$("cf");
+    f.addEventListener("input",()=>{["name","title","email","org","location"].forEach(k=>S.c[k]=f[k].value);S.c.consent=f.consent.checked;save()});
+    f.addEventListener("submit",e=>{e.preventDefault();finish(f)});
+    if(focus)f.name.focus();
+  } else {
+    const d=st.d,isQ=st.t==="q",opts=isQ?R:d.o,cur=S.a[d.id];
+    scr.innerHTML=`<div class="scr q" role="group" aria-labelledby="qh">
+      <span class="sec"><i></i>${esc(isQ?AREAS[d.a]:d.sec)}</span>
+      <h2 id="qh" tabindex="-1">${esc(d.q)}</h2>
+      ${d.help?`<p class="help">${esc(d.help)}</p>`:""}
+      ${d.gate?'<span class="gate">◆ Eligibility item funders check first</span>':""}
+      <div class="opts">${opts.map((o,k)=>`<button class="opt" data-v="${o[0]}" aria-pressed="${cur===o[0]}"><kbd>${k+1}</kbd><span><b>${esc(o[1])}</b>${o[2]?`<span>${esc(o[2])}</span>`:""}</span></button>`).join("")}</div>
+      <div class="nav"><button class="ghost" id="back">← Back</button><span class="hint">Press 1–${opts.length} to answer · Enter to continue</span>${cur!==undefined?'<button class="ghost" id="next">Next →</button>':'<span></span>'}</div>
+    </div>`;
+    $("back").onclick=()=>go(-1);
+    if($("next"))$("next").onclick=()=>go(1);
+    scr.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(d.id,b.dataset.v));
+    if(focus)$("qh").focus({preventScroll:true});
+  }
+}
+let lock=false;
+function pick(id,v){
+  if(lock)return;S.a[id]=v;save();
+  document.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+  lock=true;setTimeout(()=>{lock=false;go(1)},320);
+}
+function go(n){S.i=Math.max(0,Math.min(steps().length-1,S.i+n));save();render(true);window.scrollTo({top:0})}
+
+document.addEventListener("keydown",e=>{
+  if($("stage").hidden||e.target.matches("input,select,textarea"))return;
+  const st=steps()[S.i];if(st.t!=="q"&&st.t!=="ctx")return;
+  const opts=st.t==="q"?R:st.d.o,k=parseInt(e.key,10);
+  if(k>=1&&k<=opts.length){e.preventDefault();pick(st.d.id,opts[k-1][0])}
+  else if(e.key==="Enter"&&S.a[st.d.id]!==undefined&&!e.target.matches("button")){e.preventDefault();go(1)}
+});
+
+function calc(){
+  const qs=Q.filter(q=>!q.cond||q.cond(S.a));let pts=0;const by={},gates=[],unsure=[],items=[];
+  qs.forEach(q=>{const v=S.a[q.id],n=v==="ns"?0:+v;pts+=n;(by[q.a]=by[q.a]||[0,0]);by[q.a][0]+=n;by[q.a][1]+=3;
+    if(v==="ns")unsure.push(q);if(q.gate&&n<=1)gates.push(q);if(n<3)items.push({q,n,g:q.gate&&n<=1?1:0})});
+  const score=Math.round(pts/(qs.length*3)*100);
+  let b=score>=85?0:score>=70?1:score>=50?2:3;if(gates.length&&b<2)b=2;
+  items.sort((x,y)=>(y.g-x.g)||(x.n-y.n)||(qs.indexOf(x.q)-qs.indexOf(y.q)));
+  return {score,b,by,gates,unsure,top:items.slice(0,3),qs};
+}
+const BANDS=[["Funding ready","Your core systems are in place. You are well positioned to compete for funding now."],
+ ["Nearly ready","You have a solid base. You can apply selectively while you close a few gaps."],
+ ["Developing","You have important pieces in place. Strengthen the steps below before pursuing major grants."],
+ ["Building foundations","Start with the core systems below. They are what most funders look for first."]];
+const TL={"3":"With a deadline this close, put the ◆ eligibility items first. The other steps can be in progress when you apply, as long as you can describe your plan.","6":"You have time to complete your three next steps before you apply. Aim to finish them a month before your deadline.","12":"This is an ideal window. You can build strong systems now and apply from a position of strength.","explore":"Use these results as a roadmap. Strong systems make every future application faster and more competitive."};
+const FD={foundation:"Foundations tend to look closely at outcomes, governance and your relationship with the community you serve.",government:"Government funders check compliance most closely: registrations, financial controls and the ability to track grant spending.",corporate:"Corporate funders look for clear, visible results and a strong public profile.",mix:"With a mix of funders, expect government sources to check compliance closely and foundations to focus on outcomes and governance.",unsure:"A full assessment can help you identify which funding sources fit your organization best."};
+
+let summaryText="";
+function finish(f){
+  const c={};["name","title","email","org","location"].forEach(k=>c[k]=f[k].value.trim());c.consent=f.consent.checked;S.c=c;save();
+  const miss=[];if(!c.name)miss.push("your name");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email))miss.push("a valid email");if(!c.org)miss.push("your organization");if(!c.location)miss.push("city and state");
+  if(miss.length){$("err").textContent="Please add "+miss.join(", ")+".";return}
+  if(!c.consent){$("err").textContent="Please check the consent box to see your report.";return}
+  const unans=steps().filter(s=>(s.t==="q"||s.t==="ctx")&&S.a[s.d.id]===undefined);
+  if(unans.length){$("err").textContent=`${unans.length} question${unans.length>1?"s are":" is"} unanswered. Use Back to finish them.`;return}
+  report();
+}
+function label(arr,v){const o=arr.find(x=>x[0]===v);return o?o[1]:"-"}
+function report(){
+  const r=calc(),c=S.c,a=S.a,[bn,bt]=BANDS[r.b];
+  const date=new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+  const C=2*Math.PI*96,off=C*(1-r.score/100);
+  const areas=Object.keys(AREAS).filter(k=>r.by[k]).map(k=>{const p=Math.round(r.by[k][0]/r.by[k][1]*100);return {k,n:AREAS[k],p}});
+  const bookHref=BOOKING_URL||`mailto:${LLI_EMAIL}?subject=${encodeURIComponent("Full Funding Readiness Assessment: "+c.org)}`;
+  $("report").innerHTML=`<article class="doc">
+    <header class="dhead">
+      <img class="logo" src="lli-logo-light.png" alt="LLI Consulting Group LLC">
+      <div class="for">Funding Readiness Report<b>${esc(c.org)}</b>${esc(date)}</div>
+    </header>
+    <div class="dbody">
+      <section class="summary">
+        <div class="dial" role="img" aria-label="Readiness score ${r.score} out of 100">
+          <svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="#EFE6D3" stroke-width="14"/><circle class="arc" id="arc" cx="110" cy="110" r="96" fill="none" stroke="${r.b>=2?"#F26A1B":"#135E63"}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${off}"/></svg>
+          <div class="n"><b>${r.score}</b><span>out of 100</span></div>
+        </div>
+        <div>
+          <p class="fine" style="font-weight:700;color:var(--teal3)">Prepared for ${esc(c.name)}${c.title?", "+esc(c.title):""}</p>
+          <div class="band" style="margin-top:6px">${bn}</div>
+          <p class="lead">${bt}</p>
+          ${r.gates.length?`<p class="capn"><b>Capped at Developing.</b> Eligibility items to put in place first: ${r.gates.map(g=>esc(AREAS[g.a])+" ("+(g.id==="sam"?"SAM.gov":g.id==="q2"?"conflict of interest policy":g.id==="q3"?"bank reconciliations":"IRS and state filings")+")").join("; ")}.</p>`:""}
+        </div>
+      </section>
+
+      <section><div class="dh"><h3>Your readiness profile</h3><span>Six areas funders review</span></div>
+        <div class="areas">${areas.map(x=>`<div class="area"><div class="l"><span>${x.n}</span><span>${x.p}%</span></div><div class="track"><i class="${x.p<50?"lo":""}" data-w="${x.p}"></i></div></div>`).join("")}</div>
+      </section>
+
+      <section><div class="dh"><h3>Your three next steps</h3><span>Most urgent first</span></div>
+        ${r.top.length?`<ol class="steps">${r.top.map(t=>`<li><div><b>${esc(t.q.rec)}</b><p class="why">${t.g?"◆ Eligibility item. ":""}${esc(t.q.why)}</p></div></li>`).join("")}</ol>`:`<p style="margin-top:14px">Every area is fully in place. A full assessment can confirm this with a document review before your next application.</p>`}
+      </section>
+
+      <section><div class="dh"><h3>What this means for you</h3><span>Based on your goals</span></div>
+        <div class="context"><p>${esc(TL[a.timeline]||"")}</p><p>${esc(FD[a.funding]||"")}</p>${r.unsure.length?`<p>You answered "Not sure" on ${r.unsure.length} question${r.unsure.length>1?"s":""}. Those count as not yet in place until confirmed, so your actual readiness may be higher.</p>`:""}</div>
+      </section>
+
+      <section class="offer noprint">
+        <div><h3>Go deeper with a full Funding Readiness Assessment</h3>
+          <p>LLI reviews your actual documents against 41 criteria and delivers a detailed scorecard and prioritized action plan. Remote, with minimal time required from your team.</p>
+          ${ASSESSMENT_PRICE?`<p class="price">${esc(ASSESSMENT_PRICE)}</p>`:""}</div>
+        <a class="cta" href="${esc(bookHref)}" ${BOOKING_URL?'target="_blank" rel="noopener"':""}>Book your assessment <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="noprint"><div class="acts"><button class="cta" id="pdf" style="font-size:16px">Save report as PDF</button><button class="ghost" id="copy">Copy results</button><a class="ghost" id="mail" style="display:inline-flex;align-items:center;text-decoration:none" hidden>Email results to LLI</a><button class="ghost" id="edit">Change my answers</button></div>
+        <p class="sent" id="sent" style="margin-top:12px"></p></section>
+
+      <section class="key"><div class="dh"><h3>Completion key</h3><span>How to read this report</span></div>
+        <table>
+          <tr><td>Yes, fully</td><td>Written down, followed and could be shown to a funder. 3 points.</td></tr>
+          <tr><td>Mostly</td><td>In place with some gaps in consistency or documentation. 2 points.</td></tr>
+          <tr><td>Started</td><td>Informal, occasional or in progress. 1 point.</td></tr>
+          <tr><td>Not yet · Not sure</td><td>Not in place, or not confirmed. 0 points; "Not sure" answers are noted above.</td></tr>
+          <tr><td>◆</td><td>Eligibility item most funders check first. If any is answered Started or lower, the result is capped at "Developing."</td></tr>
+          <tr><td>Score</td><td>Points earned out of points possible, shown as 0–100. The SAM.gov question applies only to government or mixed funding.</td></tr>
+          <tr><td>Bands</td><td>85+ Funding ready · 70–84 Nearly ready · 50–69 Developing · under 50 Building foundations.</td></tr>
+          <tr><td>Profile</td><td>Each area's points as a percentage. Orange bars are under 50%.</td></tr>
+          <tr><td>Next steps</td><td>The three lowest-scoring items, with any ◆ item that needs work listed first.</td></tr>
+        </table>
+        <p class="fine" style="margin-top:14px">This Quick Check is a self-reported planning tool. Results are an estimate and do not guarantee grant funding. A full assessment includes document review.</p>
+      </section>
+    </div>
+    <footer class="dfoot"><span>LLI Consulting Group LLC · lliconsultinggroup.com · ${esc(LLI_EMAIL)}</span><span>Listening with intention. Learning authentically. Implementing with accountability.</span></footer>
+  </article>`;
+  $("stage").hidden=true;const rep=$("report");rep.hidden=false;window.scrollTo({top:0});rep.focus({preventScroll:true});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const arc=$("arc");arc.style.strokeDashoffset=arc.dataset.off;document.querySelectorAll(".track i").forEach(i=>i.style.width=i.dataset.w+"%")}));
+
+  const L=["LLI Funding Readiness Quick Check",date,"",`Organization: ${c.org}`,`Contact: ${c.name}${c.title?", "+c.title:""} (${c.email})`,`Location: ${c.location}`,
+    `Funding: ${label(CONTEXT[0].o,a.funding)} | Timeline: ${label(CONTEXT[1].o,a.timeline)} | Budget: ${label(CONTEXT[2].o,a.budget)}`,"",
+    `Score: ${r.score}/100 (${bn})`];
+  if(r.gates.length)L.push("Capped: eligibility items scored Started or lower: "+r.gates.map(g=>g.id).join(", "));
+  L.push("","Profile:");areas.forEach(x=>L.push(`  ${x.n}: ${x.p}%`));
+  L.push("","Answers:");r.qs.forEach((q,i)=>L.push(`  ${i+1}. ${q.q} -> ${label(R,a[q.id])}`));
+  L.push("","Next steps:");r.top.forEach((t,i)=>L.push(`  ${i+1}. ${t.q.rec}`));
+  summaryText=L.join("\n");
+
+  $("pdf").onclick=()=>{try{window.print()}catch(e){$("sent").textContent="Use your browser's Print command and choose Save as PDF."}};
+  $("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(summaryText).then(()=>$("sent").textContent="Results copied.",()=>$("sent").textContent="Copy was blocked by your browser.")};
+  $("edit").onclick=()=>{$("report").hidden=true;$("stage").hidden=false;S.i=1;save();render(true)};
+  const mail=$("mail");mail.href=`mailto:${LLI_EMAIL}?subject=${encodeURIComponent("Quick Check results: "+c.org)}&body=${encodeURIComponent(summaryText)}`;
+  if(FORM_ENDPOINT){
+    $("sent").textContent="Sending a copy to LLI Consulting Group…";
+    fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({_subject:`Quick Check: ${c.org} (${r.score}/100)`,_replyto:c.email,email:c.email,name:c.name,organization:c.org,location:c.location,score:r.score,band:bn,results:summaryText})})
+      .then(res=>{if(!res.ok)throw 0;$("sent").textContent=`A copy was sent to LLI Consulting Group. We'll be in touch at ${c.email}.`})
+      .catch(()=>{$("sent").textContent="We couldn't send a copy automatically. Please use “Email results to LLI.”";mail.hidden=false});
+  } else mail.hidden=false;
+}
+render(false);
+}
+</script>
+</body>
+</html>

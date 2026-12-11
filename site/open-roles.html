@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Roles | LLI Consulting Group LLC</title>
+<meta name="description" content="Current searches supported by LLI Consulting Group LLC, including a pro bono community search for a Child Care Center Director in Rochester, NY.">
+<meta property="og:title" content="Open Roles | LLI Consulting Group LLC">
+<meta property="og:description" content="Current searches supported by LLI Consulting Group LLC, including a pro bono community search for a Child Care Center Director in Rochester, NY.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1A4245">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+<div class="wrap">
+<a class="logo" href="index.html"><img src="lli-logo.png" alt="LLI Consulting Group LLC" width="270" height="184"></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="funders.html">For Funders</a>
+<a href="organizations.html">For Organizations</a>
+<a href="approach.html">Our Approach</a>
+<a href="about.html">About</a>
+<a class="btn sm" href="contact.html">Book a Consultation</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="phero teal">
+<div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+<div class="copy" style="max-width:820px">
+<p class="kick">Open roles</p>
+<h1>Current <em class="hl">searches</em>.</h1>
+<p class="lede">Roles that LLI Consulting Group LLC is helping organizations fill. Each listing names the employer's pay range and how to apply.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<article class="card role" id="child-care-director">
+<div class="row" style="gap:10px">
+<span class="pill">Pro bono community search</span>
+<span class="pill status" data-deadline="2026-12-11T17:00:00-05:00">Accepting applications</span>
+</div>
+<h2 style="margin-top:4px">Child Care Center Director</h2>
+<dl class="facts">
+<div><dt>Location</dt><dd>Rochester, NY</dd></div>
+<div><dt>Schedule</dt><dd>Full-time</dd></div>
+<div><dt>Pay range</dt><dd>$48,000 to $57,000 per year</dd></div>
+<div><dt>Apply by</dt><dd>December 11, 2026, 5:00 p.m. ET</dd></div>
+</dl>
+<p class="sub">Lead daily operations, guide staff, and support a safe, welcoming early childhood program for children and families.</p>
+<div class="split" style="gap:32px">
+<div>
+<h3 style="font-size:22px;margin-bottom:10px">What you will do</h3>
+<ul>
+<li><strong>Program leadership:</strong> daily operations, schedules, records and OCFS licensing and safety compliance</li>
+<li><strong>Staff leadership:</strong> hiring, supervision, training, coaching and performance management</li>
+<li><strong>Learning and curriculum:</strong> age-appropriate curriculum, literacy, STEAM and educational technology</li>
+<li><strong>Families and community:</strong> enrollment, retention, outreach and marketing</li>
+<li><strong>Operations:</strong> budget planning, expenses and inspection readiness</li>
+</ul>
+</div>
+<div>
+<h3 style="font-size:22px;margin-bottom:10px">Who should apply</h3>
+<p>Early childhood professionals who meet one of the four NYS OCFS director qualification pathways: a bachelor's degree, a CPAC credential, an associate's degree, or a CDA or other OCFS-recognized credential, each with required teaching and supervision experience. Full details are in the recruitment packet.</p>
+<p>Candidates are encouraged to apply even if they do not meet every preferred qualification.</p>
+</div>
+</div>
+<div class="price">
+<div><span class="lbl">How to apply</span><b style="font-size:18px">Email your résumé and a brief description of your experience</b><small>info@lliconsultinggroup.com</small></div>
+<div class="row">
+<a class="btn line" href="files/LLI_Child_Care_Director_Recruitment_Packet.pdf" target="_blank" rel="noopener">Full Recruitment Packet (PDF)</a>
+<a class="btn apply" href="mailto:info@lliconsultinggroup.com?subject=Application%3A%20Child%20Care%20Center%20Director">Apply by Email</a>
+</div>
+</div>
+<p class="note">The employer is an equal opportunity employer. Applicants are considered without regard to race, color, religion, sex, sexual orientation, gender identity or expression, national origin, age, disability, veteran status, or any other characteristic protected by applicable law. Reasonable accommodations are provided in accordance with applicable law.</p>
+</article>
+</div>
+</section>
+
+<section class="band sand">
+<div class="wrap split" style="align-items:center">
+<div>
+<p class="kick">For employers</p>
+<h2>Have a role to fill?</h2>
+</div>
+<div class="path">
+<p style="margin:0;font-size:18px;color:var(--body)">LLI's Light Recruitment Support takes your search from job description to a scored shortlist of finalists, for a flat fee per role.</p>
+<a class="btn line" href="recruitment.html">About Recruitment Support</a>
+</div>
+</div>
+</section>
+<script>
+{
+  for (const el of document.querySelectorAll('[data-deadline]')) {
+    if (Date.now() > new Date(el.dataset.deadline).getTime()) {
+      el.textContent = 'Applications closed';
+      el.classList.add('closed');
+      const card = el.closest('.role');
+      card.querySelectorAll('.apply').forEach(a => a.remove());
+    }
+  }
+}
+</script>
+</main>
+<footer class="ftr">
+<div class="wrap top">
+<div>
+<a class="logo" href="index.html"><img src="lli-logo-light.png" alt="LLI Consulting Group LLC" width="260" height="177"></a>
+<p>Grant support for funders and the organizations they fund. Delivered remotely, nationwide, through the LLI Framework&trade;.</p>
+<p style="font-family:var(--serif);font-style:italic;color:var(--orange-l)">Listening with intention. Learning authentically. Implementing with accountability.</p>
+</div>
+<div><h4>Services</h4><ul>
+<li><a href="funders.html#review-desk">Applicant Review Desk</a></li>
+<li><a href="funders.html#grants-desk">Grants Management Desk</a></li>
+<li><a href="organizations.html">Funding Readiness Scorecard</a></li>
+<li><a href="quick-check.html">Free Readiness Quick Check</a></li>
+<li><a href="organizations.html#grants-support">Grants Management Support</a></li>
+<li><a href="recruitment.html">Light Recruitment Support</a></li>
+<li><a href="open-roles.html">Open Roles</a></li>
+<li><a href="organizations.html#advisory">Custom Advisory</a></li>
+</ul></div>
+<div><h4>Company</h4><ul>
+<li><a href="approach.html">Our Approach</a></li>
+<li><a href="about.html">About Chiara Smith</a></li>
+<li><a href="contact.html#faq">FAQ</a></li>
+<li><a href="mailto:info@lliconsultinggroup.com">info@lliconsultinggroup.com</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Use</a></li>
+</ul></div>
+</div>
+<div class="wrap bot">
+<span>&copy; <span id="yr">2026</span> LLI Consulting Group LLC. LLI Framework&trade; is a trademark of LLI Consulting Group LLC.</span>
+<span>Serving funders and organizations nationwide</span>
+</div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
