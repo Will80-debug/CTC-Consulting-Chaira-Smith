@@ -16,6 +16,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1A4245">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +43,7 @@
 <p class="lede">LLI runs the time-intensive middle of your grant cycle: structured applicant interviews, scored recommendations and post-award oversight. Your team sets the criteria and makes the decisions. We return the work finished.</p>
 <div class="row"><a class="btn" href="mailto:info@lliconsultinggroup.com?subject=Funder%20Consultation%20Request">Book a Funder Consultation</a><a class="btn ghost" href="#founding">Founding Partner Program</a></div>
 </div>
-<figure class="paper" aria-label="Sample quarterly portfolio summary">
+<figure class="paper pa" aria-label="Sample quarterly portfolio summary">
 <div class="top"><span>Quarterly Portfolio Summary</span><span class="tag">Sample</span></div>
 <p class="org">Grant portfolio · Q3</p>
 <div class="meters">
@@ -85,6 +86,40 @@
 </ul>
 <div class="price"><div><span class="lbl">Investment</span><b>From $3,000 per month</b><small>Up to 15 active grants · $150/month per additional grant · 6-month minimum</small></div></div>
 </article>
+</div>
+</div>
+</section>
+
+<section class="band est" id="estimate" style="padding-top:0">
+<div class="wrap">
+<div class="est-card">
+<div class="est-copy">
+<p class="kick">Estimate your investment</p>
+<h2>See your cost before the first call.</h2>
+<p>Move the slider to match your review cycle or portfolio. Your final pricing is confirmed in your agreement.</p>
+<div class="est-tabs" role="tablist" aria-label="Service">
+<button type="button" role="tab" aria-selected="true" aria-controls="est-review" id="tab-review">Applicant Review Desk</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="est-grants" id="tab-grants">Grants Management Desk</button>
+</div>
+</div>
+<div class="est-out">
+<div class="est-panel" id="est-review" role="tabpanel" aria-labelledby="tab-review">
+<label class="est-lbl" for="est-apps">Applicants in this review cycle <output id="est-apps-out">24</output></label>
+<input type="range" id="est-apps" min="10" max="100" step="1" value="24">
+<div class="est-scale"><span>10</span><span>100</span></div>
+<div class="est-total"><span class="lbl">Estimated investment</span><b id="est-apps-total">$12,000</b><small>$500 per applicant · 10-applicant minimum</small></div>
+<ul class="est-list"><li><b class="n-apps">24</b> structured applicant interviews</li><li><b class="n-apps">24</b> scored decision memos</li><li><b>1</b> ranked cohort summary for your committee</li></ul>
+</div>
+<div class="est-panel" id="est-grants" role="tabpanel" aria-labelledby="tab-grants" hidden>
+<label class="est-lbl" for="est-grants-in">Active grants in your portfolio <output id="est-grants-out">12</output></label>
+<input type="range" id="est-grants-in" min="1" max="40" step="1" value="12">
+<div class="est-scale"><span>1</span><span>40</span></div>
+<div class="est-total"><span class="lbl">Estimated investment</span><b id="est-grants-total">$3,000 / month</b><small id="est-grants-min">$18,000 for the 6-month minimum</small></div>
+<ul class="est-list"><li>Compliance calendar for <b class="n-grants">12</b> grants</li><li>Report reminders, follow-up and review for every grantee</li><li>Quarterly portfolio summaries and a closeout memo for every grant</li></ul>
+<p class="note">Up to 15 active grants included · $150 per month for each additional grant</p>
+</div>
+<a class="btn" href="mailto:info@lliconsultinggroup.com?subject=Funder%20Consultation%20Request">Book a Funder Consultation</a>
+</div>
 </div>
 </div>
 </section>

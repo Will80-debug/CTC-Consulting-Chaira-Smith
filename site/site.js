@@ -157,3 +157,78 @@
     });
   }
 }
+
+{
+  /* round 3: inner-page effects */
+  const fx = document.documentElement.classList.contains('fx');
+  const onView = (el, fn, threshold = 0.35) => {
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold });
+    io.observe(el);
+  };
+
+  /* sample documents fill in, numbers count up */
+  document.querySelectorAll('.pa').forEach(card => {
+    if (!fx) return;
+    const nums = [...card.querySelectorAll('.m strong')].map(el => {
+      const m = el.textContent.match(/^(\d+)(.*)$/);
+      if (!m) return null;
+      el.textContent = '0' + m[2];
+      return { el, n: +m[1], rest: m[2] };
+    }).filter(Boolean);
+    onView(card, () => {
+      setTimeout(() => {
+        card.classList.add('on');
+        nums.forEach((p, i) => {
+          const start = performance.now() + 300 + i * 300;
+          const tick = now => {
+            const k = Math.min(Math.max((now - start) / 1600, 0), 1);
+            p.el.textContent = Math.round(p.n * (1 - Math.pow(1 - k, 3))) + p.rest;
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, 250);
+    }, 0.2);
+  });
+
+  /* funders: investment estimator */
+  const est = document.querySelector('.est-card');
+  if (est) {
+    const money = v => '$' + v.toLocaleString('en-US');
+    const tween = (el, to, fmt) => {
+      const from = +(el.dataset.v || to); el.dataset.v = to;
+      if (!fx || from === to) { el.textContent = fmt(to); return; }
+      const t0 = performance.now();
+      const tick = now => { const k = Math.min((now - t0) / 350, 1); el.textContent = fmt(Math.round(from + (to - from) * k)); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    };
+    const apps = est.querySelector('#est-apps'), grants = est.querySelector('#est-grants-in');
+    const upApps = () => {
+      const n = +apps.value;
+      est.querySelector('#est-apps-out').textContent = n;
+      est.querySelectorAll('.n-apps').forEach(b => b.textContent = n);
+      tween(est.querySelector('#est-apps-total'), n * 500, money);
+    };
+    const upGrants = () => {
+      const n = +grants.value, month = 3000 + Math.max(0, n - 15) * 150;
+      est.querySelector('#est-grants-out').textContent = n;
+      est.querySelectorAll('.n-grants').forEach(b => b.textContent = n);
+      tween(est.querySelector('#est-grants-total'), month, v => money(v) + ' / month');
+      est.querySelector('#est-grants-min').textContent = money(month * 6) + ' for the 6-month minimum';
+    };
+    apps.addEventListener('input', upApps); grants.addEventListener('input', upGrants);
+    upApps(); upGrants();
+    const tabs = [...est.querySelectorAll('[role=tab]')];
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    }));
+  }
+
+  /* about: signature writes itself */
+  const sig = document.querySelector('.sig');
+  if (sig && fx) {
+    const go = () => onView(sig, () => sig.classList.add('on'), 0.6);
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+  }
+}
