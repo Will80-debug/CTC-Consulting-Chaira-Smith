@@ -169,9 +169,9 @@ button{cursor:pointer}
 
 <script>
 {
-const FORM_ENDPOINT    = "";                             // e.g. "https://formspree.io/f/xxxxxxx"
+const FORM_ENDPOINT    = "https://formsubmit.co/ajax/chiara@lliconsultinggroup.com";                             // e.g. "https://formspree.io/f/xxxxxxx"
 const LLI_EMAIL        = "info@lliconsultinggroup.com";
-const BOOKING_URL      = "";                             // e.g. "https://calendly.com/your-link"
+const BOOKING_URL      = "contact.html?form=scorecard";                             // e.g. "https://calendly.com/your-link"
 const ASSESSMENT_PRICE = "$2,250";                             // e.g. "$2,250"
 
 const AREAS={gov:"Governance",fin:"Financial management",res:"Budget & resilience",prog:"Programs & evidence",comp:"Compliance & documents",grant:"Grant management & capacity"};
@@ -355,7 +355,7 @@ function report(){
         <div><h3>Go deeper with a full Funding Readiness Assessment</h3>
           <p>LLI reviews your actual documents against 41 criteria and delivers a detailed scorecard and prioritized action plan. Remote, with minimal time required from your team.</p>
           ${ASSESSMENT_PRICE?`<p class="price">${esc(ASSESSMENT_PRICE)}</p>`:""}</div>
-        <a class="cta" href="${esc(bookHref)}" ${BOOKING_URL?'target="_blank" rel="noopener"':""}>Book your assessment <span aria-hidden="true">→</span></a>
+        <a class="cta" href="${esc(bookHref)}" >Book your assessment <span aria-hidden="true">→</span></a>
       </section>
 
       <section class="noprint"><div class="acts"><button class="cta" id="pdf" style="font-size:16px">Save report as PDF</button><button class="ghost" id="copy">Copy results</button><a class="ghost" id="mail" style="display:inline-flex;align-items:center;text-decoration:none" hidden>Email results to LLI</a><button class="ghost" id="edit">Change my answers</button></div>
@@ -393,13 +393,13 @@ function report(){
   $("pdf").onclick=()=>{try{window.print()}catch(e){$("sent").textContent="Use your browser's Print command and choose Save as PDF."}};
   $("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(summaryText).then(()=>$("sent").textContent="Results copied.",()=>$("sent").textContent="Copy was blocked by your browser.")};
   $("edit").onclick=()=>{$("report").hidden=true;$("stage").hidden=false;S.i=1;save();render(true)};
-  const mail=$("mail");mail.href=`mailto:${LLI_EMAIL}?subject=${encodeURIComponent("Quick Check results: "+c.org)}&body=${encodeURIComponent(summaryText)}`;
+  const mail=$("mail");mail.href="contact.html?form=scorecard";mail.textContent="Contact LLI about my results";
   if(FORM_ENDPOINT){
     $("sent").textContent="Sending a copy to LLI Consulting Group…";
     fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({_subject:`Quick Check: ${c.org} (${r.score}/100)`,_replyto:c.email,email:c.email,name:c.name,organization:c.org,location:c.location,score:r.score,band:bn,results:summaryText})})
-      .then(res=>{if(!res.ok)throw 0;$("sent").textContent=`A copy was sent to LLI Consulting Group. We'll be in touch at ${c.email}.`})
-      .catch(()=>{$("sent").textContent="We couldn't send a copy automatically. Please use “Email results to LLI.”";mail.hidden=false});
+      body:JSON.stringify({_template:"table",_captcha:"false",_subject:`Quick Check: ${c.org} (${r.score}/100)`,_replyto:c.email,email:c.email,name:c.name,organization:c.org,location:c.location,score:r.score,band:bn,results:summaryText})})
+      .then(res=>res.json().then(j=>{if(!res.ok||String(j.success)==="false")throw 0;$("sent").textContent=`A copy was sent to LLI Consulting Group. We'll be in touch at ${c.email}.`}))
+      .catch(()=>{$("sent").textContent="We couldn't send a copy automatically. Please use “Contact LLI about my results.”";mail.hidden=false});
   } else mail.hidden=false;
 }
 render(false);

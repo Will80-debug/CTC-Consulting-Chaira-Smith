@@ -232,3 +232,206 @@
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
   }
 }
+/* round 4: request forms (replace mailto links) */
+{
+  const TO = 'chiara@lliconsultinggroup.com';
+  const AJAX = 'https://formsubmit.co/ajax/' + TO;
+  const POST = 'https://formsubmit.co/' + TO;
+
+  const base = [
+    ['name', 'Your name', 'text', 1, 'name'],
+    ['email', 'Email', 'email', 1, 'email'],
+    ['phone', 'Phone', 'tel', 0, 'tel'],
+  ];
+  const org = ['organization', 'Organization', 'text', 1, 'organization'];
+  const title = ['title', 'Your title', 'text', 0, 'organization-title'];
+  const msg = (l, req) => ['message', l || 'How can we help?', 'area', req ? 1 : 0];
+
+  const FORMS = {
+    consult: {
+      h: 'Book a funder consultation',
+      p: 'Tell us a little about your funding cycle. Chiara will reply within two business days to schedule a brief call.',
+      f: [...base, org, title,
+        ['service', 'Which service are you interested in?', ['Applicant Review Desk', 'Grants Management Desk', 'Founding Partner Program', 'Not sure yet'], 1],
+        ['volume', 'Applicants per cycle or grants in your portfolio', 'text', 0],
+        ['timeline', 'When is your next funding cycle?', 'text', 0],
+        msg('Anything else we should know?')],
+    },
+    founding: {
+      h: 'Apply for a Founding Partnership',
+      p: 'Pilot one review cycle or 90 days of grants management at a founding rate, in exchange for structured feedback and a testimonial.',
+      f: [...base, org, title,
+        ['pilot', 'Which pilot would you like?', ['One application review cycle', '90 days of grants management', 'Not sure yet'], 1],
+        ['volume', 'Expected applicants or active grants', 'text', 1],
+        ['timeline', 'Preferred start date', 'text', 0],
+        msg('Why is your organization a good fit for a founding partnership?', 1),
+        ['agree', 'We are willing to provide structured feedback and a testimonial at the end of the pilot.', 'check', 1]],
+    },
+    scorecard: {
+      h: 'Request the full Funding Readiness Scorecard',
+      p: 'LLI reviews your documents against 41 criteria and delivers a scorecard and prioritized action plan.',
+      f: [...base, org, title,
+        ['budget', 'Annual operating budget', ['Under $250K', '$250K–$1M', '$1M–$5M', 'Over $5M'], 0],
+        ['deadline', 'Upcoming grant deadline (if any)', 'text', 0],
+        msg('What are you hoping to get funded?')],
+    },
+    grants: {
+      h: 'Grants management support',
+      p: 'Tell us about the grants you are managing now and where you need help.',
+      f: [...base, org, title,
+        ['grants', 'Number of active grants', 'text', 0],
+        ['funders', 'Main funders (foundation, government, corporate…)', 'text', 0],
+        msg('Where do you need support?', 1)],
+    },
+    advisory: {
+      h: 'Custom advisory inquiry',
+      p: 'Custom engagements are scoped and quoted for your needs.',
+      f: [...base, org, title, msg('Describe the project or challenge', 1)],
+    },
+    recruit: {
+      h: 'Discuss a role',
+      p: 'Light recruitment support is a flat $5,500 per role. Tell us about the role and we will scope the search with you on one call.',
+      f: [...base, org, title,
+        ['role', 'Role you are hiring for', 'text', 1],
+        ['timeline', 'Target start date', 'text', 0],
+        ['decider', 'Who will make the final hiring decision?', 'text', 0],
+        msg('Anything else about the role?')],
+    },
+    packet: {
+      h: 'Request the recruitment packet',
+      p: 'We will email you the full Child Care Center Director recruitment packet.',
+      f: [...base, ['location', 'City and state', 'text', 0], msg('Questions about the role?')],
+    },
+    apply: {
+      h: 'Apply: Child Care Center Director',
+      p: 'Submit your application below. Your résumé goes directly to LLI Consulting Group.',
+      file: 1,
+      f: [...base,
+        ['location', 'City and state', 'text', 1],
+        ['current_role', 'Current or most recent role', 'text', 1],
+        ['experience', 'Years of early childhood leadership experience', ['Less than 2', '2–4', '5–9', '10 or more'], 1],
+        ['attachment', 'Résumé (PDF or Word, up to 5 MB)', 'file', 1],
+        msg('Cover note: why this role?')],
+    },
+    general: {
+      h: 'Contact LLI Consulting Group',
+      p: 'Send us a message and Chiara will get back to you within two business days.',
+      f: [...base, ['organization', 'Organization', 'text', 0, 'organization'],
+        ['topic', 'Topic', ['Funder services', 'Organization services', 'Recruitment', 'Speaking or partnership', 'Other'], 0],
+        msg('Your message', 1)],
+    },
+  };
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const field = ([n, l, t, req, ac]) => {
+    const r = req ? ' required' : '', star = req ? ' <span class="req" aria-hidden="true">*</span>' : '';
+    const id = 'lf-' + n, a = ac ? ` autocomplete="${ac}"` : '';
+    if (t === 'check') return `<label class="lf-check full"><input type="checkbox" name="${n}" value="Yes"${r}><span>${esc(l)}${star}</span></label>`;
+    if (t === 'area') return `<label class="full" for="${id}"><span>${esc(l)}${star}</span><textarea id="${id}" name="${n}" rows="4"${r}></textarea></label>`;
+    if (Array.isArray(t)) return `<label class="full" for="${id}"><span>${esc(l)}${star}</span><select id="${id}" name="${n}"${r}><option value="">Choose one</option>${t.map(o => `<option>${esc(o)}</option>`).join('')}</select></label>`;
+    if (t === 'file') return `<label class="full" for="${id}"><span>${esc(l)}${star}</span><input id="${id}" type="file" name="${n}" accept=".pdf,.doc,.docx"${r}></label>`;
+    const full = (n === 'email' || n === 'role' || n === 'volume' || n === 'current_role') ? ' class="full"' : '';
+    return `<label${full} for="${id}"><span>${esc(l)}${star}</span><input id="${id}" type="${t}" name="${n}"${a}${r}></label>`;
+  };
+
+  let dlg, lastFocus;
+  const close = () => { if (!dlg) return; dlg.classList.remove('open'); document.documentElement.classList.remove('lf-lock'); setTimeout(() => { dlg.remove(); dlg = null; lastFocus && lastFocus.focus(); }, 200); };
+
+  const open = (key) => {
+    const F = FORMS[key] || FORMS.general;
+    if (dlg) dlg.remove();
+    lastFocus = document.activeElement;
+    dlg = document.createElement('div');
+    dlg.className = 'lf';
+    dlg.innerHTML = `<div class="lf-back" data-x></div>
+      <div class="lf-box" role="dialog" aria-modal="true" aria-labelledby="lf-h">
+        <button type="button" class="lf-x" data-x aria-label="Close">×</button>
+        <p class="kick">LLI Consulting Group</p>
+        <h2 id="lf-h">${esc(F.h)}</h2>
+        <p class="lf-p">${esc(F.p)}</p>
+        <form novalidate ${F.file ? `action="${POST}" method="POST" enctype="multipart/form-data" target="lf-frame"` : ''}>
+          <div class="lf-grid">${F.f.map(field).join('')}</div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="lf-hp" aria-hidden="true">
+          <p class="lf-err" role="alert"></p>
+          <div class="lf-act"><button class="btn" type="submit">Submit</button><span class="lf-note">Goes directly to Chiara Smith. We never share your information.</span></div>
+        </form>
+        <div class="lf-done" hidden tabindex="-1"><div class="lf-tick" aria-hidden="true">✓</div><h2>Thank you!</h2><p>Your ${esc(F.h.toLowerCase().startsWith('apply') ? 'application' : 'request')} was sent to LLI Consulting Group. Chiara will reply to <b class="lf-mail"></b> within two business days.</p><button type="button" class="btn line" data-x>Close</button></div>
+      </div>`;
+    document.body.appendChild(dlg);
+    document.documentElement.classList.add('lf-lock');
+    requestAnimationFrame(() => dlg.classList.add('open'));
+    dlg.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', close));
+    const form = dlg.querySelector('form'), err = dlg.querySelector('.lf-err'), btn = form.querySelector('button[type=submit]');
+    form.addEventListener('input', e => { const l = e.target.closest('label.bad'); if (l) l.classList.remove('bad'); });
+    form.addEventListener('change', e => { const l = e.target.closest('label.bad'); if (l) l.classList.remove('bad'); });
+    setTimeout(() => form.querySelector('input,select,textarea').focus(), 60);
+
+    const done = () => {
+      dlg.querySelector('.lf-mail').textContent = form.email.value.trim();
+      form.hidden = true; dlg.querySelector('.lf-p').hidden = true;
+      const d = dlg.querySelector('.lf-done'); d.hidden = false; d.focus();
+    };
+    const fail = () => {
+      btn.disabled = false; btn.textContent = 'Submit';
+      err.innerHTML = 'Something went wrong sending your message. Please try again in a moment.';
+    };
+
+    form.addEventListener('submit', e => {
+      err.textContent = '';
+      const bad = [...form.querySelectorAll('[required]')].filter(el => el.type === 'checkbox' ? !el.checked : !el.value.trim());
+      const em = form.email.value.trim();
+      form.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
+      bad.forEach(el => el.closest('label').classList.add('bad'));
+      if (bad.length) { e.preventDefault(); err.textContent = 'Please complete the highlighted fields.'; bad[0].focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { e.preventDefault(); form.email.closest('label').classList.add('bad'); err.textContent = 'Please enter a valid email address.'; form.email.focus(); return; }
+      const file = form.attachment && form.attachment.files[0];
+      if (file && file.size > 5 * 1024 * 1024) { e.preventDefault(); err.textContent = 'Please attach a file under 5 MB.'; return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      const subject = `${F.h}: ${(form.organization && form.organization.value.trim()) || form.name.value.trim()}`;
+      if (F.file) {
+        /* regular POST into a hidden frame so the résumé can be attached */
+        const add = (n, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; form.appendChild(i); };
+        add('_subject', subject); add('_replyto', em); add('_captcha', 'false'); add('_template', 'table'); add('_next', location.origin + '/sent.html'); add('page', location.href);
+        let fr = document.querySelector('iframe[name=lf-frame]');
+        if (!fr) { fr = document.createElement('iframe'); fr.name = 'lf-frame'; fr.hidden = true; document.body.appendChild(fr); }
+        let ok = false;
+        fr.onload = () => { if (!ok) { ok = true; done(); } };
+        setTimeout(() => { if (!ok) fail(); }, 30000);
+        return; /* let the browser submit */
+      }
+      e.preventDefault();
+      const data = {};
+      new FormData(form).forEach((v, k) => { if (k !== '_honey') data[k] = v; });
+      if (form._honey.value) { done(); return; }
+      Object.assign(data, { _subject: subject, _replyto: em, _template: 'table', _captcha: 'false', form: F.h, page: location.href });
+      fetch(AJAX, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(r => r.json().then(j => { if (!r.ok || String(j.success) === 'false') throw 0; done(); }))
+        .catch(fail);
+    });
+  };
+
+  document.addEventListener('keydown', e => {
+    if (!dlg) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const f = [...dlg.querySelectorAll('button,input:not(.lf-hp),select,textarea,[tabindex="-1"].lf-done')].filter(x => !x.closest('[hidden]') && !x.disabled && x.offsetParent);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* any form link, and any leftover mailto link, opens a form instead of an email app */
+  const SUBJ = [[/founding/i, 'founding'], [/consult/i, 'consult'], [/scorecard|readiness/i, 'scorecard'], [/grants/i, 'grants'], [/advisory/i, 'advisory'], [/recruit/i, 'recruit'], [/application/i, 'apply'], [/packet/i, 'packet']];
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-form], a[href^="mailto:"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    let key = a.dataset.form;
+    if (!key) { const s = decodeURIComponent((a.href.split('subject=')[1] || '')); key = (SUBJ.find(([r]) => r.test(s)) || [0, 'general'])[1]; }
+    e.preventDefault();
+    open(key);
+  });
+  const q = new URLSearchParams(location.search).get('form');
+  if (q && FORMS[q]) open(q);
+  window.lliOpenForm = open;
+}
